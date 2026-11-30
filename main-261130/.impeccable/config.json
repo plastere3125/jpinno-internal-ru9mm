@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "_이전버전_v1/index_v2_before_biztext.html"
+        ],
+        "createdAt": "2026-11-30T07:03:48.450Z",
+        "reason": "assistant: 수정 전 되돌리기용 백업 파일, 실제 노출 페이지 아님"
+      }
+    ]
+  }
+}
