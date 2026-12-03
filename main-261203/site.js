@@ -70,6 +70,8 @@
         p.hidden = !on; p.classList.toggle("on", on);
       });
       if (focus) t.focus();
+      var lead = list.getAttribute("data-lead-to");               // 제품: 선택 분야 소개문을 왼쪽 문단에 표시
+      if (lead && t.getAttribute("data-lead")) document.getElementById(lead).textContent = t.getAttribute("data-lead");
       // 가로로 밀리는 탭 줄(모바일)에서 선택한 탭이 보이게
       if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: t.offsetLeft - 20, behavior: reduceMQ.matches ? "auto" : "smooth" });
     };
@@ -83,6 +85,41 @@
         if (n) { e.preventDefault(); e.stopPropagation(); select(n, true); }
       });
     });
+  });
+
+  // ── 제품 카드 슬라이더(원익IPS 실측: 3초 자동·순환·좌우 버튼·막대 표시). 3초 간격은 IPS 그대로
+  // 멈춤: 마우스 올림·키보드 포커스·일시정지 버튼·움직임 줄이기 설정·장면이 화면 밖·다른 분야 선택 시
+  [].forEach.call(document.querySelectorAll(".pcard.multi"), function (card) {
+    var slides = [].slice.call(card.querySelectorAll(".pslide")), dots = [].slice.call(card.querySelectorAll(".pdots button"));
+    var n = slides.length, i = 0, hold = false, inView = false, paused = reduceMQ.matches, playBtn = card.querySelector(".pplay");
+    var show = function (k, dir) {
+      k = (k + n) % n; if (k === i) return;
+      var a = slides[i], b = slides[k];
+      if (!reduceMQ.matches) {
+        a.style.transform = "translateX(" + (dir > 0 ? -40 : 40) + "px)";
+        b.style.transition = "none"; b.style.transform = "translateX(" + (dir > 0 ? 40 : -40) + "px)";
+        void b.offsetWidth; b.style.transition = ""; b.style.transform = "";
+      }
+      a.classList.remove("on"); b.classList.add("on");
+      dots[i].removeAttribute("aria-current"); dots[k].setAttribute("aria-current", "true");
+      i = k;
+    };
+    var syncPlay = function () { playBtn.querySelector("use").setAttribute("href", paused ? "#i-play" : "#i-pause"); playBtn.setAttribute("aria-label", paused ? "자동 넘김 재생" : "자동 넘김 일시정지"); };
+    card.querySelector(".prev").addEventListener("click", function () { show(i - 1, -1); });
+    card.querySelector(".next").addEventListener("click", function () { show(i + 1, 1); });
+    dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k, k > i ? 1 : -1); }); });
+    playBtn.addEventListener("click", function () { paused = !paused; syncPlay(); });
+    card.addEventListener("mouseenter", function () { hold = true; }); card.addEventListener("mouseleave", function () { hold = false; });
+    card.addEventListener("focusin", function () { hold = true; }); card.addEventListener("focusout", function () { hold = false; });
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: .6 }).observe(card);
+    var sx = null;                                                   // 카드 위 가로 스와이프 = 이전/다음 (세로는 장면 이동에 양보)
+    card.addEventListener("touchstart", function (e) { var p = e.touches[0]; sx = e.touches.length === 1 ? { x: p.clientX, y: p.clientY } : null; }, { passive: true });
+    card.addEventListener("touchend", function (e) {
+      if (!sx) return; var p = e.changedTouches[0], dx = p.clientX - sx.x, dy = p.clientY - sx.y; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) show(dx < 0 ? i + 1 : i - 1, dx < 0 ? 1 : -1);
+    });
+    setInterval(function () { if (!paused && !hold && inView && !document.hidden && !card.closest("[hidden]")) show(i + 1, 1); }, 3000);
+    syncPlay();
   });
 
   // ════════ 장면 단위 스크롤 ════════
