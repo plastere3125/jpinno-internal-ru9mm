@@ -111,7 +111,10 @@ p, li, time { text-wrap: pretty; }
 .paged .scene-nav { display: block; }
 .scene-nav ol { display: grid; gap: 2px; }
 .scene-nav button { display: flex; align-items: center; justify-content: flex-end; gap: 12px; height: 30px; padding-left: 10px; color: var(--ink); }
-.scene-nav .n { order: 2; position: relative; width: 22px; height: 30px; }
+.scene-nav .n { order: 2; position: relative; width: 28px; height: 30px; }
+/* 보이지 않는 이름 칸이 옆 콘텐츠(제품 카드 오른쪽 화살표 등)를 덮어 클릭을 가로채지 않게: 막대(.n)만 클릭 영역 */
+.scene-nav, .scene-nav button { pointer-events: none; }
+.scene-nav .n { pointer-events: auto; }
 .scene-nav .n::before { content: ""; position: absolute; right: 0; top: 50%; width: 10px; height: 2px; background: currentColor; opacity: .35; transition: width .3s var(--ease), opacity .3s; }
 .scene-nav .t { font-size: 13px; font-weight: 600; white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity .2s, transform .2s; }
 .scene-nav button:hover .t, .scene-nav button:focus-visible .t { opacity: 1; transform: none; }
@@ -475,7 +478,7 @@ html[data-theme="dark"] .scene-nav button { color: #fff; }
   .s-perf .perf-wrap { max-width: none; padding: 0; grid-template-columns: 56% minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 0; row-gap: 0; }
   .s-perf .perf-stage { grid-column: 1; grid-row: 1 / 3; }
   .s-perf .perf-panel .ph { flex: 1; max-height: none; min-height: 0; }
-  .s-perf .perf-panel .pi { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(28px, 6vh, 64px) clamp(32px, 4vw, 64px); background: linear-gradient(180deg, rgba(10,14,32,0) 0%, rgba(10,14,32,.78) 100%); pointer-events: none; }
+  .s-perf .perf-panel .pi { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(28px, 6vh, 64px) clamp(32px, 4vw, 64px); background: linear-gradient(180deg, rgba(10,14,32,0) 0%, rgba(10,14,32,.8) 30%, rgba(10,14,32,.86) 100%); pointer-events: none; }
   .s-perf .perf-panel .pi > * { pointer-events: auto; }
   .s-perf .perf-panel .meta { color: var(--sky-l); }
   .s-perf .perf-panel h3 { color: #fff; }
