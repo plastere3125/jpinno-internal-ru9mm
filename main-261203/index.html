@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>JP이노베이션 — 메인 장면 전환 시안 (261203 내부 검토)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="styles.css?v=261203n">
+</head>
+<body>
+<!-- 261203 장면 전환 시안: 7개 장면(Hero·기업 역량·사업분야·제품·수행실적·홍보센터/파트너·문의) + 장면 단위 스크롤(site.js 한 곳에서만 처리) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 6h10v10M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><img class="lw" src="assets/logo-white.png" alt="JP이노베이션" width="212" height="52"><img class="lc" src="assets/logo-color.png" alt="" aria-hidden="true" width="212" height="52"></a>
+    <nav aria-label="주 메뉴"><ul class="gnb"></ul></nav>
+    <div class="util"><a class="cta" href="#" data-to="support/inquiry/">사업·제품 문의</a><button class="menu-btn" type="button" aria-label="전체 메뉴" aria-expanded="false" aria-controls="drawer"><span></span></button></div>
+  </div>
+  <div class="mega"><div class="wrap"><div class="cols"></div></div></div>
+</header>
+<nav class="drawer" id="drawer" aria-label="전체 메뉴"></nav>
+
+<!-- 장면 이동 버튼(오른쪽 가장자리). 항목은 site.js가 장면 제목으로 채움 -->
+<nav class="scene-nav" aria-label="메인 장면 이동"><ol></ol></nav>
+
+<main>
+  <!-- 01 Hero — 회사소개 영상(260307) 자막 없는 드론 구간, 문구는 승인 문구 그대로(HTML) -->
+  <section class="scene s-hero" id="top" data-label="JP이노베이션" data-theme="dark" aria-labelledby="hero-t">
+    <video class="hero-video" muted loop playsinline preload="none" poster="assets/hero/poster-261203.jpg" aria-hidden="true"></video>
+    <div class="wrap hero-copy">
+      <p class="eyebrow rv">고객의 성공을 위한 끝없는 혁신</p>
+      <h1 id="hero-t" class="rv">제약 바이오 및 이차전지,<br>석유 정밀화학 플랜트 전문기업</h1>
+      <p class="lead rv">엔지니어링설계, 장비제작, 시공 및 사후관리까지<br class="pc"> <span class="nw">EPC(Turn-Key)</span> 사업을 수행합니다.</p>
+      <div class="hero-act rv">
+        <a class="btn btn-w" href="#business">사업분야 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a>
+        <a class="btn btn-line-w" href="#" data-to="company/overview/">회사소개</a>
+      </div>
+    </div>
+    <div class="hero-foot"><div class="wrap">
+      <a class="next-btn" href="#capability"><span class="ring"><svg aria-hidden="true"><use href="#i-down"/></svg></span>다음 화면 · 기업 역량</a>
+      <span class="loc">JP이노베이션 화성 본사</span>
+      <button class="video-toggle" type="button" aria-label="배경 영상 일시정지"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+    </div></div>
+  </section>
+
+  <!-- 02 기업 역량 — 신뢰 근거: 대표 사진(왼쪽 전면) + 제목·설명·수치(오른쪽). 수치는 기존 승인 수치만 -->
+  <section class="scene s-cap" id="capability" data-label="기업 역량" aria-labelledby="cap-t">
+    <figure class="cap-visual"><img src="assets/about.jpg" alt="교반기와 배관이 설치된 반응기 상부" width="1600" height="1068"></figure>
+    <div class="cap-body">
+      <p class="label rv"><b>02</b>About</p>
+      <h2 id="cap-t" class="rv">정밀한 기술,<br><em>신뢰할 수 있는 파트너</em></h2>
+      <p class="body rv">JP이노베이션은 반응기, 여과기, 건조기, 믹서 등 핵심 공정장비를 자체 기술로 설계·제작하고, 엔지니어링설계, 장비제작, 시공 및 사후관리까지 <span class="nw">EPC(Turn-Key)</span> 사업을 수행합니다.</p>
+      <ul class="stats rv">
+        <li><span>ASME 인증</span><b>5<small>종</small></b></li>
+        <li><span>ISO 인증</span><b>3<small>종</small></b></li>
+        <li><span>특허</span><b>8<small>건</small></b></li>
+        <li><span>주요 수행실적</span><b>24<small>건</small></b></li>
+      </ul>
+      <div class="links rv"><a class="more" href="#" data-to="company/overview/">회사개요<svg aria-hidden="true"><use href="#i-arr"/></svg></a><a class="more" href="#" data-to="tech/certifications/">인증 및 특허<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- 03 사업분야 — 선택 메뉴(왼쪽) + 크게 보이는 대표 이미지와 설명(오른쪽). 이미지 = 11-30 확정 셔터스톡 7장(assets/biz/s-*.jpg) -->
+  <section class="scene s-biz" id="business" data-label="사업분야" data-theme="dark" aria-labelledby="biz-t">
+    <div class="biz-side">
+      <p class="label rv"><b>03</b>Business Area</p>
+      <h2 id="biz-t" class="rv">사업분야</h2>
+      <p class="body rv">이차전지, 반도체/전자소재, 제약, 바이오, 정밀화학, 석유화학 분야 국내외 고객사와 다양한 Plant 건설 실적을 보유하고 있습니다.</p>
+      <div class="tabs biz-tabs rv" role="tablist" aria-label="사업분야 선택" aria-orientation="vertical">
+        <button type="button" role="tab" id="bt1" aria-controls="bp1" aria-selected="true"><i>01</i>EPC 엔지니어링</button>
+        <button type="button" role="tab" id="bt2" aria-controls="bp2" aria-selected="false" tabindex="-1"><i>02</i>이차전지</button>
+        <button type="button" role="tab" id="bt3" aria-controls="bp3" aria-selected="false" tabindex="-1"><i>03</i>화장품</button>
+        <button type="button" role="tab" id="bt4" aria-controls="bp4" aria-selected="false" tabindex="-1"><i>04</i>제약·바이오</button>
+        <button type="button" role="tab" id="bt5" aria-controls="bp5" aria-selected="false" tabindex="-1"><i>05</i>전자소재</button>
+        <button type="button" role="tab" id="bt6" aria-controls="bp6" aria-selected="false" tabindex="-1"><i>06</i>석유화학</button>
+        <button type="button" role="tab" id="bt7" aria-controls="bp7" aria-selected="false" tabindex="-1"><i>07</i>건설산업</button>
+      </div>
+    </div>
+    <div class="biz-stage">
+      <div class="biz-panel on" role="tabpanel" id="bp1" aria-labelledby="bt1"><img src="assets/biz/s-epc.jpg" alt="배관 설비 앞에서 태블릿을 들고 점검하는 엔지니어" width="2400" height="1600"><div class="t"><h3>EPC 엔지니어링</h3><p><span>EPC(Turn-Key 방식) 사업 수행</span><span>엔지니어링 설계 · 장비제작 · 시공 · 사후관리</span></p><a class="btn btn-w" href="#" data-to="business/epc-engineering/">EPC 엔지니어링 자세히 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div></div>
+      <div class="biz-panel" role="tabpanel" id="bp2" aria-labelledby="bt2" hidden><img src="assets/biz/s-battery.jpg" alt="배터리 모듈을 작업하는 파란 장갑의 손" width="2400" height="1570" loading="lazy"><div class="t"><h3>이차전지</h3><p><span>양극재 및 음극재 믹싱장비</span><span>믹싱 제조시설 설계 · 장비제작 · 시공</span></p><a class="btn btn-w" href="#" data-to="business/secondary-battery/">이차전지 자세히 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div></div>
+      <div class="biz-panel" role="tabpanel" id="bp3" aria-labelledby="bt3" hidden><img src="assets/biz/s-cosmetics.jpg" alt="크림을 용기에 충전하는 노즐" width="2400" height="1600" loading="lazy"><div class="t"><h3>화장품</h3><p><span>믹서 · 반응기 · 여과기 · 건조기 제안 및 적용</span><span>공정별 EPC 플랜트 설계 및 건설</span></p><a class="btn btn-w" href="#" data-to="business/cosmetics/">화장품 자세히 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div></div>
+      <div class="biz-panel" role="tabpanel" id="bp4" aria-labelledby="bt4" hidden><img src="assets/biz/s-pharma.jpg" alt="현미경으로 시료를 살피는 연구원" width="2400" height="1602" loading="lazy"><div class="t"><h3>제약·바이오</h3><p><span>합성 · 반응 · 정제 · 건조 공정 장비 구축</span><span>GMP 준수 · 무균 청정 관리 · 밸리데이션</span></p><a class="btn btn-w" href="#" data-to="business/pharma-bio/">제약·바이오 자세히 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div></div>
+      <div class="biz-panel" role="tabpanel" id="bp5" aria-labelledby="bt5" hidden><img src="assets/biz/s-electronic.jpg" alt="장비가 줄지어 선 반도체 클린룸" width="2400" height="1350" loading="lazy"><div class="t"><h3>전자소재</h3><p><span>티타늄 · 지르코늄 특수합금 제작 및 설치</span><span>정밀가공 기반의 높은 제품 완성도</span></p><a class="btn btn-w" href="#" data-to="business/electronic-materials/">전자소재 자세히 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div></div>
+      <div class="biz-panel" role="tabpanel" id="bp6" aria-labelledby="bt6" hidden><img src="assets/biz/s-petro.jpg" alt="석유화학 단지의 구형 가스 저장탱크" width="2400" height="2034" loading="lazy"><div class="t"><h3>석유화학</h3><p><span>Gas · Petrochemical · Oil Refinery Plant</span><span>EPC 기반 설계 · 장비제작 · 시공 · 사업관리</span></p><a class="btn btn-w" href="#" data-to="business/petrochemical/">석유화학 자세히 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div></div>
+      <div class="biz-panel" role="tabpanel" id="bp7" aria-labelledby="bt7" hidden><img src="assets/biz/s-construction.jpg" alt="크레인으로 공장 철골을 세우는 건설 현장" width="2400" height="1350" loading="lazy"><div class="t"><h3>건설산업</h3><p><span>EPC Project 엔지니어링과 Plant 시공</span><span>이차전지 · 제약 · 석유화학 등 국내외 건설 실적</span></p><a class="btn btn-w" href="#" data-to="business/construction/">건설산업 자세히 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div></div>
+    </div>
+  </section>
+
+  <!-- 04 제품소개 — 실제 장비 원본(비율 유지) 크게 + 카테고리 5종 선택. 설명 = 11-11 클라이언트 메일 원문(products.ts summary) -->
+  <section class="scene s-prod" id="products" data-label="제품소개" aria-labelledby="prod-t">
+    <div class="wrap prod-wrap">
+      <div class="prod-head">
+        <p class="label rv"><b>04</b>Products</p>
+        <h2 id="prod-t" class="rv">제품소개</h2>
+      </div>
+      <div class="prod-stage rv">
+        <div class="prod-panel on" role="tabpanel" id="pp1" aria-labelledby="pt1">
+          <div class="pimg"><img src="assets/prod/rt.webp" alt="반응기 및 탱크" width="962" height="1100"></div>
+          <div class="pinfo"><h3>반응기<small>Reactor</small></h3><p>다양한 화학 반응과 혼합 공정에 최적화된 반응 시스템으로, 공정 조건에 따라 재질, 용량, 교반 방식의 맞춤 설계가 가능합니다.</p>
+            <ul class="items"><li><a href="#" data-to="products/reactor/reactor-tank/">반응기 및 탱크</a></li><li><a href="#" data-to="products/reactor/filter-reactor/">필터 리액터</a></li></ul>
+            <a class="btn btn-navy" href="#" data-to="products/reactor/">반응기 자세히 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div>
+        </div>
+        <div class="prod-panel" role="tabpanel" id="pp2" aria-labelledby="pt2" hidden>
+          <div class="pimg"><img src="assets/prod/nf.webp" alt="누체 필터" width="980" height="1100" loading="lazy"></div>
+          <div class="pinfo"><h3>여과기<small>Filter</small></h3><p>파우더와 액체의 분리 및 여과 공정을 위한 산업용 여과장비입니다. 원료 특성과 공정 조건에 맞춰 여과 구조와 운전 방식을 최적화할 수 있습니다.</p>
+            <ul class="items"><li><a href="#" data-to="products/filter/nutsche-filter/">누체 필터</a></li></ul>
+            <a class="btn btn-navy" href="#" data-to="products/filter/">여과기 자세히 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div>
+        </div>
+        <div class="prod-panel" role="tabpanel" id="pp3" aria-labelledby="pt3" hidden>
+          <div class="pimg"><img src="assets/prod/fd.webp" alt="필터드라이어" width="913" height="1100" loading="lazy"></div>
+          <div class="pinfo"><h3>건조기<small>Dryer</small></h3><p>수분과 용매를 효과적으로 제거하기 위한 다양한 건조 솔루션이 마련되어 있으며, 원료 특성과 공정 조건에 따라 최적의 건조 솔루션을 제공해 드립니다.</p>
+            <ul class="items"><li><a href="#" data-to="products/dryer/filter-dryer/">필터드라이어</a></li><li><a href="#" data-to="products/dryer/rotary-dryer/">로타리 건조기</a></li><li><a href="#" data-to="products/dryer/vacuum-tray-dryer/">진공 트레이 건조기</a></li><li><a href="#" data-to="products/dryer/freeze-dryer/">동결 건조기</a></li><li><a href="#" data-to="products/dryer/double-cone-mixer/">더블콘 믹서기</a></li></ul>
+            <a class="btn btn-navy" href="#" data-to="products/dryer/">건조기 자세히 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div>
+        </div>
+        <div class="prod-panel" role="tabpanel" id="pp4" aria-labelledby="pt4" hidden>
+          <div class="pimg"><img src="assets/prod/pd.webp" alt="PDH 믹서" width="810" height="1100" loading="lazy"></div>
+          <div class="pinfo"><h3>믹서<small>Mixer</small></h3><p>분말 및 액상 원료의 혼합, 분산, 유화 공정에 최적화된 믹싱 시스템으로, 점도, 입도, 생산 조건에 따라 다양한 교반 구조와 운전 방식을 선택하실 수 있습니다.</p>
+            <ul class="items"><li><a href="#" data-to="products/mixer/pdh-mixer/">PDH 믹서</a></li><li><a href="#" data-to="products/mixer/agi-homo-mixer/">아지호모 믹서</a></li><li><a href="#" data-to="products/mixer/v-type-mixer/">V형 믹서</a></li><li><a href="#" data-to="products/mixer/nauta-mixer/">나우다 믹서</a></li></ul>
+            <a class="btn btn-navy" href="#" data-to="products/mixer/">믹서 자세히 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div>
+        </div>
+        <div class="prod-panel" role="tabpanel" id="pp5" aria-labelledby="pt5" hidden>
+          <div class="pimg"><img src="assets/prod/comill.webp" alt="코밀" width="961" height="1100" loading="lazy"></div>
+          <div class="pinfo"><h3>밀링·리파이너<small>Milling &amp; Refiner</small></h3><p>원료의 분쇄, 입도 조절, 균질화를 위한 앞선 기술의 장비입니다. 제품 특성과 목표 입도에 따라 최적의 Milling 방식과 솔루션을 제공합니다.</p>
+            <ul class="items"><li><a href="#" data-to="products/milling/refiner/">리파이너</a></li><li><a href="#" data-to="products/milling/comill/">코밀</a></li><li><a href="#" data-to="products/milling/impact-mill/">임팩트밀</a></li></ul>
+            <a class="btn btn-navy" href="#" data-to="products/milling/">밀링·리파이너 자세히 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div>
+        </div>
+      </div>
+      <div class="tabs prod-tabs rv" role="tablist" aria-label="제품 카테고리 선택">
+        <button type="button" role="tab" id="pt1" aria-controls="pp1" aria-selected="true"><img src="assets/prod/rt.webp" alt="" width="962" height="1100"><span>반응기</span></button>
+        <button type="button" role="tab" id="pt2" aria-controls="pp2" aria-selected="false" tabindex="-1"><img src="assets/prod/nf.webp" alt="" width="980" height="1100"><span>여과기</span></button>
+        <button type="button" role="tab" id="pt3" aria-controls="pp3" aria-selected="false" tabindex="-1"><img src="assets/prod/fd.webp" alt="" width="913" height="1100"><span>건조기</span></button>
+        <button type="button" role="tab" id="pt4" aria-controls="pp4" aria-selected="false" tabindex="-1"><img src="assets/prod/pd.webp" alt="" width="810" height="1100"><span>믹서</span></button>
+        <button type="button" role="tab" id="pt5" aria-controls="pp5" aria-selected="false" tabindex="-1"><img src="assets/prod/comill.webp" alt="" width="961" height="1100"><span>밀링·리파이너</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 주요 수행실적 — 클라이언트 제공 실사만. 명칭·연도·산업 = 세부 사이트 tech.ts(10-30 클라이언트 회신 기준), 링크 = 각 실적 상세 -->
+  <section class="scene s-perf" id="projects" data-label="수행실적" aria-labelledby="perf-t">
+    <div class="wrap perf-wrap">
+      <div class="perf-head">
+        <p class="label rv"><b>05</b>Projects</p>
+        <div class="perf-title"><h2 id="perf-t" class="rv">주요 수행실적</h2><p class="body rv">엔지니어링 설계부터 장비제작, 시공까지 직접 수행한 국내외 플랜트 프로젝트입니다.</p></div>
+        <a class="more rv" href="#" data-to="tech/projects/">전체 수행실적<svg aria-hidden="true"><use href="#i-arr"/></svg></a>
+      </div>
+      <div class="perf-stage rv">
+        <div class="perf-panel on" role="tabpanel" id="fp1" aria-labelledby="ft1"><a class="ph" href="#" data-to="tech/projects/p02/"><img src="assets/astech-2nd-plant.jpg" alt="에이에스텍 장항 2공장 외관" width="786" height="464"></a><div class="pi"><span class="meta">2025 · 바이오</span><h3>에이에스텍 장항 2공장 신축</h3><p>EPC 전 과정 수행</p><a class="more" href="#" data-to="tech/projects/p02/">프로젝트 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div></div>
+        <div class="perf-panel" role="tabpanel" id="fp2" aria-labelledby="ft2" hidden><a class="ph" href="#" data-to="tech/projects/p03/"><img src="assets/perf/sunjin.jpg" alt="선진뷰티사이언스 F2동 외관" width="631" height="392" loading="lazy"></a><div class="pi"><span class="meta">2025 · 바이오</span><h3>선진뷰티사이언스 F2 믹서 등 장비 공급</h3><a class="more" href="#" data-to="tech/projects/p03/">프로젝트 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div></div>
+        <div class="perf-panel" role="tabpanel" id="fp3" aria-labelledby="ft3" hidden><a class="ph" href="#" data-to="tech/projects/p04/"><img src="assets/perf/sk.jpg" alt="SK바이오텍 세종공장 항공 전경" width="631" height="392" loading="lazy"></a><div class="pi"><span class="meta">2024 · 바이오</span><h3>SK바이오텍 세종공장 증설 EPC</h3><a class="more" href="#" data-to="tech/projects/p04/">프로젝트 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div></div>
+        <div class="perf-panel" role="tabpanel" id="fp4" aria-labelledby="ft4" hidden><a class="ph" href="#" data-to="tech/projects/p05/"><img src="assets/perf/astech1.jpg" alt="에이에스텍 장항 1공장 외관" width="662" height="386" loading="lazy"></a><div class="pi"><span class="meta">2024 · 바이오</span><h3>에이에스텍 장항1공장 증설 EPC</h3><a class="more" href="#" data-to="tech/projects/p05/">프로젝트 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div></div>
+        <div class="perf-panel" role="tabpanel" id="fp5" aria-labelledby="ft5" hidden><a class="ph" href="#" data-to="tech/projects/p08/"><img src="assets/perf/yci.jpg" alt="YCI 어드밴스드 울산공장 항공 전경" width="602" height="400" loading="lazy"></a><div class="pi"><span class="meta">2024 · 전자소재</span><h3>YCI 어드밴스드 울산공장 EPC</h3><a class="more" href="#" data-to="tech/projects/p08/">프로젝트 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a></div></div>
+      </div>
+      <div class="tabs perf-tabs rv" role="tablist" aria-label="수행실적 선택" aria-orientation="vertical">
+        <button type="button" role="tab" id="ft1" aria-controls="fp1" aria-selected="true"><img src="assets/astech-2nd-plant.jpg" alt=""><span><b>에이에스텍 장항 2공장 신축</b><small>2025</small></span></button>
+        <button type="button" role="tab" id="ft2" aria-controls="fp2" aria-selected="false" tabindex="-1"><img src="assets/perf/sunjin.jpg" alt=""><span><b>선진뷰티사이언스 F2 믹서 등 장비 공급</b><small>2025</small></span></button>
+        <button type="button" role="tab" id="ft3" aria-controls="fp3" aria-selected="false" tabindex="-1"><img src="assets/perf/sk.jpg" alt=""><span><b>SK바이오텍 세종공장 증설 EPC</b><small>2024</small></span></button>
+        <button type="button" role="tab" id="ft4" aria-controls="fp4" aria-selected="false" tabindex="-1"><img src="assets/perf/astech1.jpg" alt=""><span><b>에이에스텍 장항1공장 증설 EPC</b><small>2024</small></span></button>
+        <button type="button" role="tab" id="ft5" aria-controls="fp5" aria-selected="false" tabindex="-1"><img src="assets/perf/yci.jpg" alt=""><span><b>YCI 어드밴스드 울산공장 EPC</b><small>2024</small></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 홍보센터 / 파트너 — 위: 소식 3건(분류·제목·날짜), 아래: 파트너 로고(원래 비율) -->
+  <section class="scene s-news" id="news" data-label="홍보센터" aria-labelledby="news-t">
+    <div class="wrap news-wrap">
+      <div class="news-head">
+        <p class="label rv"><b>06</b>Newsroom</p>
+        <h2 id="news-t" class="rv">홍보센터</h2>
+        <a class="more rv" href="#" data-to="news/">전체 보기<svg aria-hidden="true"><use href="#i-arr"/></svg></a>
+      </div>
+      <ul class="news-list rv">
+        <li><a href="#" data-to="news/letter-76/"><span class="cat">뉴스레터</span><p>18호 _ 풍성한 한가위 보내세요</p><time datetime="2026-09-22">2026.09.22</time></a></li>
+        <li><a href="https://blog.naver.com/jpinno/224413405939" target="_blank" rel="noopener"><span class="cat">블로그<svg aria-label="새 창"><use href="#i-out"/></svg></span><p>장비 소개 8- 진공 트레이 건조기 (Vacuum Tray Dryer)</p><time datetime="2026-09-16">2026.09.16</time></a></li>
+        <li><a href="#" data-to="news/letter-74/"><span class="cat">뉴스레터</span><p>17호 _ 빠르고 안정적인 진공 건조 최고의 솔루션 '진공 트레이 건조기' (Vacuum Tray Dryer)</p><time datetime="2026-09-09">2026.09.09</time></a></li>
+      </ul>
+      <div class="partners rv">
+        <h3>JP이노베이션은 다양한 파트너사들과 함께 합니다.</h3>
+        <ul aria-label="주요 파트너사">
+          <li><img src="assets/clients/partner01.png" alt="SAMSUNG SDI" width="240" height="100"></li><li><img src="assets/clients/partner02.png" alt="SK innovation" width="240" height="100"></li><li><img src="assets/clients/partner03.png" alt="DAEJOO" width="240" height="100"></li><li><img src="assets/clients/partner04.png" alt="금호석유화학" width="240" height="100"></li><li><img src="assets/clients/partner05.png" alt="LX하우시스" width="240" height="100"></li><li><img src="assets/clients/partner06.png" alt="SAMJIN" width="240" height="100"></li>
+          <li><img src="assets/clients/partner07.png" alt="ST PHARM" width="240" height="100"></li><li><img src="assets/clients/partner08.png" alt="영진약품" width="240" height="100"></li><li><img src="assets/clients/partner09.png" alt="대웅바이오" width="240" height="100"></li><li><img src="assets/clients/partner10.png" alt="ASTech" width="240" height="100"></li><li><img src="assets/clients/partner11.png" alt="파마리서치" width="240" height="100"></li><li><img src="assets/clients/partner12.png" alt="ORION" width="240" height="100"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 문의 / 마무리 — 기존 3개 동선 유지, 이어서 푸터 -->
+  <section class="scene s-contact" id="contact" data-label="문의" data-theme="dark" aria-labelledby="ct-t">
+    <img class="bg" src="assets/cta.jpg" alt="" width="1920" height="1282" loading="lazy">
+    <div class="wrap contact-in">
+      <p class="label rv"><b>07</b>Contact</p>
+      <h2 id="ct-t" class="rv">프로젝트 상담이 필요하신가요?</h2>
+      <p class="body rv">사업·제품 관련 궁금한 점을 남겨 주시면 <span class="nw">담당자가 확인 후 연락드립니다.</span></p>
+      <div class="cta-links rv">
+        <a class="main" href="#" data-to="support/inquiry/"><b>사업·제품 문의</b><span>온라인으로 문의를 남겨 주세요</span><svg aria-hidden="true"><use href="#i-arr"/></svg></a>
+        <a href="https://jpinno.com/ebook/KOR/kor/" target="_blank" rel="noopener"><b>e-카탈로그</b><span>제품 카탈로그를 확인하세요</span><svg aria-label="새 창"><use href="#i-out"/></svg></a>
+        <a href="#" data-to="support/contact/"><b>담당 연락처</b><span>T. 031-366-6713</span><svg aria-hidden="true"><use href="#i-arr"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ftop">
+      <img class="logo-f" src="assets/logo-white.png" alt="JP이노베이션" width="212" height="52">
+      <ul class="sns" aria-label="공식 채널">
+        <li><a href="https://blog.naver.com/jpinno" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그 (새 창)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5C6.2 2.5 1.5 6.3 1.5 11c0 2.9 1.8 5.5 4.6 7l-.9 3.3c-.1.4.3.7.6.5l4-2.6c.7.1 1.4.2 2.2.2 5.8 0 10.5-3.8 10.5-8.4S17.8 2.5 12 2.5Z"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@jpinnovation-epc" target="_blank" rel="noopener noreferrer" aria-label="유튜브 (새 창)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/company/jp-inno" target="_blank" rel="noopener noreferrer" aria-label="링크드인 (새 창)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="fcols">
+      <dl><dt>본사</dt><dd>주소. <span class="nw">경기도 화성시</span> <span class="nw">마도면 청원산단 8길 138</span></dd><dd><span class="nw">사업자등록번호. 124-86-87267</span> · <span class="nw">대표이사. 이제환</span></dd><dd><span class="nw">E-mail. jeil@jpinno.com</span> · <span class="nw">Tel. 031-366-6713</span> · <span class="nw">Fax. 031-366-6714</span></dd></dl>
+      <dl><dt>동탄연구소</dt><dd>주소. <span class="nw">경기도 화성시 동탄대로 21길 10</span> <span class="nw">더퍼스트타워1차 1902-4호</span></dd><dd><span class="nw">Tel. 031-366-6713</span> · <span class="nw">Fax. 070-4009-6222</span></dd></dl>
+    </div>
+    <div class="fbot"><span><a href="#" data-to="privacy/"><b>개인정보처리방침</b></a><a href="#" data-to="sitemap/">사이트맵</a></span><span>© COPYRIGHT JP INNOVATION. ALL RIGHTS RESERVED.</span></div>
+  </div>
+</footer>
+<script src="site.js?v=261203d"></script>
+</body>
+</html>
